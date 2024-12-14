@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moodify Dashboard</title>
+  <link rel="stylesheet" href="/static/graph.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Moodify</div>
+    <ul class="menu">
+      <li><a href="/dashboard">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/mood">Mood</a></li>
+      <li><a href="/graph">Graph</a></li>
+      <li><a href="/recommendation">Vital Reco..</a></li>
+      <li><a href="/logout">Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1>Your Mood Graph for This Week</h1>
+    <canvas id="moodGraph"></canvas>
+  </div>
+
+  <script>
+    async function updateMoodGraph() {
+      try {
+        const response = await fetch('/mood-graph');
+        const data = await response.json();
+        
+        // Process mood data and prepare for chart.js
+        const labels = Object.keys(data);
+        const moods = Object.values(data);
+
+        const ctx = document.getElementById('moodGraph').getContext('2d');
+        new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: labels,
+            datasets: [{
+              label: 'Mood Over the Week',
+              data: moods,
+              borderColor: '#1DB954',
+              fill: false
+            }]
+          },
+          options: {
+            responsive: true,
+            scales: {
+              y: {
+                beginAtZero: true
+              }
+            }
+          }
+        });
+      } catch (error) {
+        console.error("Error fetching mood graph data:", error);
+      }
+    }
+
+    // Load the graph on page load
+    updateMoodGraph();
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="/static/register.css">
+    <script>
+        function checkPasswordsMatch() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm_password').value;
+            const feedbackMessage = document.getElementById('password-feedback');
+
+            if (password === confirmPassword) {
+                feedbackMessage.textContent = 'Passwords match!';
+                feedbackMessage.style.color = 'green';
+            } else {
+                feedbackMessage.textContent = 'Passwords do not match!';
+                feedbackMessage.style.color = 'red';
+            }
+        }
+
+        function togglePasswordVisibility() {
+            const passwordField = document.getElementById('password');
+            const confirmPasswordField = document.getElementById('confirm_password');
+            const eyeIcon = document.getElementById('toggle-eye');
+
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                confirmPasswordField.type = 'text';
+                eyeIcon.classList.remove('fa-eye');
+                eyeIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordField.type = 'password';
+                confirmPasswordField.type = 'password';
+                eyeIcon.classList.remove('fa-eye-slash');
+                eyeIcon.classList.add('fa-eye');
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="register-container">
+        <h1>Register</h1>
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% endwith %}
+        <form action="/register" method="POST">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" name="dob" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-container">
+                    <input type="password" id="password" name="password" required onkeyup="checkPasswordsMatch()">
+                    <i id="toggle-eye" class="fas fa-eye" onclick="togglePasswordVisibility()"></i>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password</label>
+                <input type="password" id="confirm_password" name="confirm_password" required onkeyup="checkPasswordsMatch()">
+                <div id="password-feedback"></div>
+            </div>
+            <div class="form-group">
+                <label for="language_preference">Language Preferences (comma separated):</label>
+                <input type="text" id="language_preference" name="language_preference" placeholder="e.g. hindi,english" required>
+            </div>
+            <button type="submit" class="register-button">Register</button>
+            <p class="register-link">Have an account? <a href="/login">Login</a>.</p>
+        </form>
+    </div>
+</body>
+</html>

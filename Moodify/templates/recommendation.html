@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Recommendations</title>
+    <link rel="stylesheet" href="/static/recommendation.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Moodify</div>
+        <ul class="menu">
+            <li><a href="/dashboard">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/mood">Mood</a></li>
+            <li><a href="/graph">Graph</a></li>
+            <li><a href="/recommendation">Vital Reco..</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="recommendation-container">
+        <h1>Your Music Recommendation Based on Your Vitals</h1>
+        
+        {% if stress_level is not none %}
+            <div class="vitals-info">
+                <h2>Vital Data:</h2>
+                <p>Stress Level: {{ stress_level }}%</p>
+                <p>Heart Rate: {{ heart_rate }} bpm</p>
+                <p>Oxygen Level: {{ o2_level }}%</p>
+            </div>
+        {% else %}
+            <p>No vitals data available. Please update your vitals.</p>
+        {% endif %}
+
+        <div class="recommendation-info">
+            <h2>Recommended Playlist:</h2>
+            <p>{{ recommendation }}</p>
+            
+            <div id="spotify-link-container">
+                {{ spotify_link | safe }} 
+            </div>
+
+            <h3>Your Playlists:</h3>
+            {% if playlists %}
+                <ul>
+                    {% for playlist in playlists %}
+                        <li>{{ playlist[0] }} - {{ playlist[1] }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No playlists found for your profile.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        const spotifyLink = "{{ spotify_link | safe }}";
+        const resultDiv = document.getElementById('spotify-link-container');
+
+        resultDiv.innerHTML = '';
+
+        if (spotifyLink) {
+            resultDiv.innerHTML = spotifyLink;  
+        }
+    </script>
+</body>
+</html>

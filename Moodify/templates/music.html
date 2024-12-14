@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentication Navbar</title>
+  <link rel="stylesheet" href="/static/music.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Moodify</div>
+    <ul class="menu">
+      <li><a href="/dashboard">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/mood">Mood</a></li>
+      <li><a href="/graph">Graph</a></li>
+      <li><a href="/recommendation">Vital Reco..</a></li>
+      <li><a href="/logout">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Remove Violin Model and set GIF as background -->
+  <div id="background-container"></div>
+  <div id="gif-container">
+    <img src="/static/images/homePageAnimation.gif" alt="Home Page Animation">
+  </div>
+  <div id="joke-container">Loading a joke...</div>
+
+  <script>
+    // Joke content (same as before)
+    const jokes = [
+  "Dil ki duniya mein, tum ho mere favorite track - soft and chill, just like lofi beats.",
+  "Agar tum mere saath ho, toh life ek perfect lofi remix ban jati hai.",
+  "Zindagi ka vibe tabhi cool hota hai jab tumhare saath ho, jaise lofi music without the noise.",
+  "Tere bina, har beat adhura lagta hai, jaise lofi without its rhythm.",
+  "Kya tum bhi lofi sunte ho? Kyunki tumhare saath har pal 'chill' hota hai.",
+  "Aaj raat, tum aur main, ek cup coffee aur lofi beats - perfect night, right?",
+  "Tumse milke, lagta hai life ka playlist ab full of love songs aur soft beats ho gaya hai.",
+  "Dil mein tumhara playlist chal raha hai - slow, soft, and full of love.",
+  "Lofi vibes ki tarah, tumhare saath har moment easy aur peaceful hai.",
+  "Tum jo saath ho, toh raat bhi thodi romantic aur lofi vibe wali lagti hai.",
+  "Meri raat, tumhare saath, ek lofi soundtrack ban gayi hai - soothing and heartwarming.",
+  "Agar tum mera lofi track ho, toh mein tumhe repeat pe suna sakta hoon.",
+  "Tere bina, life ek bland track ki tarah lagti hai - tum ho meri melody.",
+  "Tum mile toh dil ki duniya ka tempo high ho gaya - like the perfect Bollywood beat.",
+  "Teri aankhon mein, mujhe apna lofi track milta hai - soft, soothing, and oh-so-beautiful.",
+  "Tumhare saath, raat bhi lofi vibe mein guzar jaati hai, like a slow Bollywood romance.",
+  "Dil ke beats, jaise tumhare saath chhupke se play ho rahe ho, soft and slow.",
+  "Tum jo mere paas ho, toh sab kuch relax ho jaata hai, like the perfect night playlist.",
+  "Tum ho meri life ka lofi track, slow, chill, and so full of love.",
+  "Tere saath, sab kuch perfect lagta hai - jaise ek Bollywood love song with soft beats.",
+  "Tumse milne ke baad, dil mein har raag, har rhythm, har lofi beat perfect lagti hai.",
+  "Tum mere lofi beats ki tarah ho - subtle, calm, and full of love.",
+  "Zindagi ki lofi playlist ko tumhare saath repeat karna chahta hoon.",
+  "Meri duniya ka lofi track tumhare saath chal raha hai - slow, cool, and full of love.",
+  "Agar tum mere saath ho, toh raat bhi thodi magical aur romantic ho jaati hai, just like lofi vibes.",
+  "Tum aaye toh zindagi ke beats thoda smooth aur melodious ho gaye hain.",
+  "Dil ka playlist tumhare bina incomplete hai, jaise lofi bina uske beats.",
+  "Tere saath, raat bhi ek Bollywood love song jaisi lagti hai - soft, romantic, and full of magic.",
+  "Kya tum mere lofi beats ka part ho? Kyunki tumhare saath, har moment perfect lagta hai.",
+  "Jab tum saath ho, toh life ka rhythm smooth ho jaata hai - just like a lofi melody.",
+  "Tumhare saath raat thodi aur romantic ho jaati hai, like a lofi track in the background.",
+  "Dil ki dhadkan, jaise lofi beats, tumhare saath milke aur bhi acchi lagti hai.",
+  "Teri muskurahat, mere lofi vibes ka ultimate remix hai.",
+  "Tum mile, toh life ka tempo thoda romantic aur lofi vibe ka ho gaya!",
+  "Meri duniya ka lofi playlist tumhare saath hi complete hai.",
+  "Are you a Bollywood movie? Because every moment with you feels like a song and dance number!",
+  "Are we in a Karan Johar film? Because this love feels so dramatic and over the top!",
+  "You must be a Bollywood actress, because you're giving me major star vibes!",
+  "Is your name Priya? Because my heart says, 'I love you Priya' just like in all the romantic films.",
+  "Are you the plot twist? Because I didn't see you coming, but now you've completely changed my life.",
+  "You're like a Bollywood blockbuster — too good to be true!",
+  "Are we in a rom-com? Because every time you look at me, I feel like we're in a song sequence.",
+  "Are you a Dharmendra movie? Because you've got that evergreen charm!",
+  "If you were in a movie, I'd make sure the soundtrack is full of love songs just for you.",
+  "You must be a Bollywood movie poster because I can't take my eyes off you.",
+  "Are we in a song right now? Because my heart is beating like a perfect melody whenever you're near.",
+  "Are you the hero in my life? Because without you, everything feels incomplete.",
+  "Are you from a 90s Bollywood film? Because you've got that retro romance vibe that never gets old.",
+  "You don't need a slow-motion shot to make an entrance. You've already captured my attention!",
+  "Is your name Simran? Because I feel like I'm in a DDLJ moment, and you're the love of my life.",
+  "Are you the interval in my life? Because the second you came in, everything became interesting!",
+  "Just like in Bollywood, let's make our own happy ending, you and me.",
+  "I must be the villain in a Bollywood movie because I'm falling for the heroine, and I can't stop!",
+  "Are we in a Yash Raj movie? Because I feel like we're destined to be together forever.",
+  "Do you believe in love at first sight, or should I walk by again in slow motion?",
+  "You must be the romance in a Bollywood movie, because my heart is singing just for you!",
+  "Are you a Katrina Kaif song? Because you're making my heart skip a beat.",
+  "Are you a Bollywood climax? Because I'm hooked and waiting for more of this story.",
+  "I think we should make our own Bollywood movie, but I'm pretty sure it will have a lot of romance!",
+  "Do you have a map? Because I keep getting lost in your eyes like I'm in a Bollywood movie.",
+  "Are you a Sunny Deol punchline? Because you just knocked me out with your beauty.",
+  "Are you a Bollywood dance sequence? Because I can't stop moving with you.",
+  "Are you a masala movie? Because you've got all the drama, romance, and action I could ask for.",
+  "You and me together would be like the perfect Bollywood couple: epic, dramatic, and full of songs!",
+  "You've got me wrapped around your finger like a Bollywood hero in a love story.",
+  "If you were a Bollywood movie, you'd be a love story, a thriller, and a comedy all in one!",
+  "Are you a Bollywood film set in Paris? Because I'm already imagining a love story in the city of lights.",
+  "You must be the heroine of my life, because my world only revolves around you.",
+  "Are you a Yash Chopra romance? Because you've got me dreaming of happily ever after.",
+  "Are you a Kajol film? Because you've got the charm and grace that makes me want to watch you forever.",
+  "Are you the lyrics to a Bollywood love song? Because you've got me feeling all kinds of emotions.",
+  "Is this a Bollywood script? Because every time I see you, it feels like a scene out of a romance film.",
+  "Are you a Bollywood fight scene? Because my heart races every time I see you!",
+  "Are you a Bollywood actress in a slow-motion shot? Because my heart is racing in slow motion for you.",
+  "Are you the hero's entry scene? Because when you walked in, the whole room paused.",
+  "Are we in a masala movie? Because everything feels exaggerated, especially my love for you.",
+  "Do you believe in destiny? Because I think our love story is written in the stars, just like in a Bollywood film.",
+  "You've got me feeling like I'm the sidekick in your Bollywood rom-com — just happy to be around.",
+  "Are you a Bollywood film that I can't stop watching? Because you keep playing in my mind, over and over.",
+  "Are you from a Bollywood drama? Because your emotions are so intense, and I'm hooked.",
+  "Like a Bollywood plot, you've completely captivated me with your charm and beauty.",
+  "Are we in a Bollywood love triangle? Because my heart is torn between you and your smile!",
+  "Are you a Bollywood movie ticket? Because I'd never want to miss a moment with you.",
+  "You must be the ending of a Bollywood movie because you make everything feel perfect.",
+  "Are you a Bollywood item song? Because you just made my heart dance with joy.",
+  "If we were in a Bollywood movie, I'd definitely be the hero who gets the girl at the end.",
+  "You're the perfect heroine, and I'm just the hero waiting for his moment to be with you.",
+  "If you were a Bollywood plot, you'd definitely be my happy ending.",
+  "Are you a Bollywood song? Because you're always in my heart and on my mind.",
+  "Like a Bollywood movie, you've got me hooked from the first scene.",
+  "Are we in a Bollywood film's montage? Because everything feels more romantic when you're around.",
+  "Are you a Karan Johar movie? Because your presence makes everything feel glamorous and epic.",
+  "Are you a Bollywood kiss scene? Because I can't stop thinking about it.",
+  "Is your name Rani? Because in every Bollywood movie, she's the queen of my heart.",
+  "Are you a Raj Kapoor film? Because you've got that timeless charm I can't get enough of.",
+  "Are you a Bollywood proposal? Because you've got me saying, 'Yes!' without hesitation.",
+  "If we were in a Bollywood movie, I'd be the hero who gets the girl and the happy ending.",
+  "Are you the hero's best friend in a Bollywood film? Because I'm totally rooting for you!",
+  "Are you a Bollywood love scene? Because every time you look at me, my heart races.",
+  "Are you an item number? Because you're the highlight of my day.",
+  "Are we in a song-and-dance sequence? Because I can't stop moving whenever I see you.",
+  "Are you a Bollywood melodrama? Because every moment with you feels like the climax.",
+  "Is your name Aishwarya? Because like her, you're the most beautiful thing in any movie.",
+  "Is this a Bollywood cliffhanger? Because I'm dying to know what happens next with us!",
+  "Are we in a Bollywood thriller? Because you've got my heart racing like never before.",
+  "Is your name Alia? Because just like her in every role, you're absolutely flawless.",
+  "Are you a Bollywood plot twist? Because every time I think I've figured you out, you surprise me.",
+  "Are you a Bollywood wedding? Because I'm ready to say 'I do' in every language.",
+  "Are you a Shah Rukh Khan film? Because you're making me fall in love all over again.",
+  "Are we in a romantic Bollywood film? Because every moment with you is a dream come true.",
+  "Are you a Bollywood song remix? Because I just can't get enough of you.",
+  "Are you a Sanjay Leela Bhansali film? Because everything feels larger than life with you.",
+  "Are you the twist in the movie? Because you just turned my world upside down.",
+  "Are you a Bollywood monologue? Because I could listen to you talk forever.",
+  "Are you a Bollywood chase scene? Because my heart is running after you nonstop.",
+  "Is your name Deepika? Because like in every movie, you light up the screen whenever you're near.",
+  "Are you a Bollywood drama? Because I'm hooked on every word you say.",
+  "Are you a Bollywood hero? Because you've got the strength to steal my heart.",
+  "Are you a 2000s Bollywood film? Because you've got that nostalgia and charm.",
+  "Are you the heroine of my life? Because every Bollywood movie needs a leading lady like you.",
+  "Are you a romantic Bollywood montage? Because every moment with you is pure magic.",
+  "Are you a Bollywood flashback? Because I feel like I've known you forever.",
+  "Are you a Bollywood classic? Because you never go out of style.",
+  "Are we in a Bollywood film? Because everything seems brighter when you're around.",
+  "Are you the dance number in a Bollywood movie? Because you've got all the moves to steal my heart.",
+  "Are you a Shahid Kapoor movie? Because you've got all the charm and grace!",
+  "Are you a Bollywood happy ending? Because you're everything I've been dreaming of.",
+  "Are you a Bollywood movie with a sequel? Because I can't wait for the next chapter of us.",
+  "Are you a Bollywood heartthrob? Because you've got me swooning already!",
+  "Are you an evergreen Bollywood song? Because you'll never go out of my mind.",
+  "Are you a Bollywood hero's dialogue? Because every word you say is unforgettable.",
+  "Are you a film director? Because you've directed my heart towards you.",
+  "Are you the love interest in a Bollywood film? Because I'm totally falling for you.",
+  "Are you a Bollywood flashback scene? Because you keep replaying in my mind!",
+  "Are you a Bollywood kiss in the rain? Because every moment with you feels cinematic.",
+  "Are you a Bollywood plot? Because my heart's been completely captivated by you.",
+  "Are you an item number in a Bollywood film? Because you're making everything brighter and better.",
+  "Are you the hero's entry scene? Because when you walked in, everything changed for the better.",
+  "Are you the lead role in my life's film? Because I can't imagine my story without you."
+];
+
+
+    const jokeContainer = document.getElementById('joke-container');
+
+    function displayRandomJoke() {
+      const randomIndex = Math.floor(Math.random() * jokes.length);
+      jokeContainer.textContent = jokes[randomIndex];
+    }
+
+    displayRandomJoke();
+    setInterval(displayRandomJoke, 6000); 
+  </script>
+</body>
+</html>

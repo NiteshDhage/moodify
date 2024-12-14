@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Moodify</title>
+  <link rel="stylesheet" href="/static/music.css">
+  <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', Arial, sans-serif;
+  background-color: #121212;
+  color: #eaeaea;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #121212;
+  padding: 20px 40px;
+  color: #eaeaea;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+
+.navbar .logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #00FF99;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.navbar .menu {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.navbar .menu a {
+  text-decoration: none;
+  color: #eaeaea;
+  font-size: 16px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.navbar .menu a:hover {
+  color: #00FF99;
+  transform: translateY(-3px);
+}
+
+.about-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+.about-container h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  background: linear-gradient(90deg, #00FF99, #00CC66);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px rgba(0, 255, 153, 0.6), 0 0 30px rgba(0, 255, 153, 0.4);
+}
+
+.about-content {
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  max-width: 800px;
+  text-align: center;
+  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-content p {
+  font-size: 1.2rem;
+  color: #c1c1c1;
+  margin-bottom: 20px;
+}
+
+.features {
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.feature-card {
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  width: 250px;
+  text-align: center;
+  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card h3 {
+  color: #00FF99;
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+}
+
+.feature-card p {
+  color: #a1a1a1;
+  font-size: 1rem;
+}
+
+.feature-card:hover {
+  transform: scale(1.1);
+  background-color: #333333;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+}
+
+.about-content:hover {
+  transform: scale(1.1);
+  background-color: #333333;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+}
+
+footer {
+  margin-top: 50px;
+  padding: 20px;
+  background: #121212;
+  color: #f1faee;
+  text-align: center;
+  width: 100%;
+  position: relative;
+  bottom: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+footer p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .navbar .menu {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .about-content p {
+    font-size: 1rem;
+  }
+
+  .feature-card {
+    width: 200px;
+  }
+}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Moodify</div>
+    <ul class="menu">
+      <li><a href="/dashboard">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/mood">Mood</a></li>
+      <li><a href="/graph">Graph</a></li>
+      <li><a href="/recommendation">Vital Reco..</a></li>
+      <li><a href="/logout">Logout</a></li>
+    </ul>
+  </nav>
+  <div class="about-container">
+    <h1>About Moodify</h1>
+    <div class="about-content">
+      <p>
+        Welcome to <strong>Moodify</strong>, where music meets emotions! At Moodify, our goal is to bring you
+        an unparalleled music experience that resonates with your every mood. 
+      </p>
+      <p>
+        With state-of-the-art algorithms and personalized playlists, we create a journey where melodies and
+        emotions align seamlessly. Whether you're feeling joyful, reflective, or adventurous, we have the perfect
+        soundtrack for you.
+      </p>
+    </div>
+    <div class="features">
+      <div class="feature-card">
+        <h3>Personalized Playlists</h3>
+        <p>Discover music tailored to your unique preferences and moods.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Immersive Experience</h3>
+        <p>Enjoy dynamic visuals and themes that complement your music journey.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Seamless Integration</h3>
+        <p>Connect with other platforms effortlessly to enhance your experience.</p>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <p>&copy; 2024 Moodify. Crafted with care for music lovers everywhere.</p>
+  </footer>
+</body>
+</html>

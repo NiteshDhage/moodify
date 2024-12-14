@@ -1,0 +1,235 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #eef1f5;
+    background-image: url(/static/images/loginReg.jpg);
+    background-size: cover;
+    background-position: center;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    animation: fadeInBackground 2s ease-in-out;
+}
+
+.login-container {
+    background: #0000002e;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 400px;
+    transform: scale(0.8);
+    animation: popIn 0.7s ease-in-out forwards;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    color: #007acc;
+    animation: slideDown 0.7s ease-in-out;
+}
+
+.flash-messages {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: #ffebee;
+    color: #c62828;
+    border-radius: 5px;
+    animation: fadeIn 0.8s ease-in-out;
+    border: 1px solid #f5c6cb;
+}
+
+.flash-messages p.success {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border-color: #c8e6c9;
+}
+
+.flash-messages p.error {
+    background: #ffebee;
+    color: #c62828;
+    border-color: #f5c6cb;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+    animation: fadeInUp 0.8s ease-in-out;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #007acc;
+    animation: fadeInUp 0.8s ease-in-out;
+}
+
+input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #d6d6d6;
+    border-radius: 5px;
+    background: #f9f9f9;
+    color: #333;
+    font-size: 1rem;
+    transition: all 0.3s ease-in-out;
+    animation: fadeInUp 1s ease-in-out;
+}
+
+input:focus {
+    outline: none;
+    border: 2px solid #007acc;
+    background: #ffffff;
+    box-shadow: 0 0 8px rgba(0, 122, 204, 0.3);
+}
+
+.login-button {
+    width: 100%;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 5px;
+    background: #007acc;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    animation: fadeInUp 1.2s ease-in-out;
+}
+
+.login-button:hover {
+    background: #005fa3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 122, 204, 0.4);
+}
+
+.register-link {
+    margin-top: 1rem;
+    text-align: center;
+    color: #ffffff;
+    font-size: 0.9rem;
+    animation: fadeInUp 1.3s ease-in-out;
+}
+
+.register-link a {
+    color: #005fa3;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+@keyframes fadeInBackground {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 20px;
+    }
+
+    .login-container {
+        width: 100%;
+        padding: 1.5rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .form-group {
+        margin-bottom: 0.8rem;
+    }
+
+    input, .login-button {
+        font-size: 0.9rem;
+    }
+
+    .login-button {
+        padding: 0.8rem;
+    }
+
+    .register-link {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.2rem;
+    }
+
+    .login-container {
+        width: 100%;
+        padding: 1rem;
+    }
+
+    .form-group {
+        margin-bottom: 0.6rem;
+    }
+
+    input, .login-button {
+        font-size: 0.85rem;
+    }
+
+    input {
+        width: 90%;
+    }
+
+    .register-link {
+        font-size: 0.75rem;
+    }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moodify</title>
+  <link rel="stylesheet" href="/static/mood.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Moodify</div>
+    <ul class="menu">
+      <li><a href="/dashboard">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/mood">Mood</a></li>
+      <li><a href="/graph">Graph</a></li>
+      <li><a href="/recommendation">Vital Reco..</a></li>
+      <li><a href="/logout">Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1>Welcome to Moodify</h1>
+    <p>Use your webcam to get a mood-based playlist suggestion.</p>
+
+    <video id="video" autoplay playsinline></video>
+    <canvas id="canvas" width="640" height="480" style="display:none;"></canvas>
+
+    <button onclick="captureAndAnalyze()">Analyze Face</button>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('canvas');
+    const resultDiv = document.getElementById('result');
+
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then(stream => {
+        video.srcObject = stream;
+      })
+      .catch(err => console.error("Error accessing webcam: ", err));
+
+    async function captureAndAnalyze() {
+      const context = canvas.getContext('2d');
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const imageData = canvas.toDataURL('image/jpeg');
+
+      resultDiv.textContent = "Analyzing...";
+      try {
+        const response = await fetch('/analyze-face-frame', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image: imageData })
+        });
+        const data = await response.json();
+
+        if (data.error) {
+          resultDiv.textContent = `Error: ${data.error}`;
+        } else {
+          resultDiv.innerHTML = `
+            Detected Emotion: <strong>${data.detected_emotion}</strong><br>
+            
+            Playlists:<br>
+            ${data.playlists.map(playlist => `
+              <strong>${playlist.language}:</strong> <a href="${playlist.playlist_url}${playlist.playlist_url}</a><br>
+            `).join('')}
+          `;
+        }
+      } catch (error) {
+        resultDiv.textContent = "Error analyzing face.";
+      }
+    }
+  </script>
+</body>
+</html>
+<!-- Recommended Mood: <strong>${data.recommended_mood}</strong><br> -->
