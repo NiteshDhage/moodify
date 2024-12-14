@@ -6,7 +6,6 @@
 
 ## 🚀 Features
 - **Facial Emotion Detection**: Uses DeepFace and OpenCV to analyze emotions from a live webcam feed.
-- **Text Sentiment Analysis**: Utilizes Hugging Face Transformers for analyzing text to determine sentiment.
 - **Spotify Integration**: Recommends curated playlists based on the detected mood using the Spotify API.
 
 ---
