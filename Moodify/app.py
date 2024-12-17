@@ -193,24 +193,32 @@ def get_playlist(mood, language):
 
 
 
+
 @app.route('/analyze-face-frame', methods=['POST'])
 def analyze_face_frame():
     """Analyze face from the received image frame and recommend a playlist based on mood and language."""
-    mood_map = {
-        "Sad": "Happy",
-        "Angry": "Calm",
-        "Happy": "Happy",
-        "Neutral": "Neutral",
-        "Fear": "Calm"
-    }
     
+    mood_map = {
+        "Sad": "Happy",        
+        "Angry": "Calm",       
+        "Happy": "Happy",      
+        "Neutral": "Neutral", 
+        "Fear": "Calm"      
+    }
+
+    mood_to_number = {
+        "Happy": 1,
+        "Calm": 2,
+        "Neutral": 3
+    }
+
     try:
         if 'user_id' not in session:
             return jsonify({"error": "User not logged in."}), 401
 
         user_id = session['user_id']
-
         data = request.json.get('image')
+
         if not data:
             return jsonify({"error": "No image data provided"}), 400
 
@@ -224,6 +232,7 @@ def analyze_face_frame():
         detected_emotion = dominant_emotion.capitalize()
 
         mood = mood_map.get(detected_emotion, "Neutral")
+        mood_number = mood_to_number.get(mood, 3) 
 
         cursor = mysql.connection.cursor()
         cursor.execute("SELECT language_preference FROM users WHERE id = %s", (user_id,))
@@ -233,8 +242,10 @@ def analyze_face_frame():
 
         playlist_urls = []
         for language in user_languages:
-            playlist_url = get_playlist(mood, language.strip())
-            playlist_urls.append({'language': language.strip(), 'playlist_url': playlist_url})
+            language = language.strip()
+            playlist_url = get_playlist(mood, language)
+            if playlist_url:
+                playlist_urls.append({'language': language, 'playlist_url': playlist_url})
 
         detected_at = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
         query = """
@@ -242,8 +253,8 @@ def analyze_face_frame():
             VALUES (%s, %s, %s, %s)
         """
         for playlist in playlist_urls:
-            cursor.execute(query, (user_id, detected_emotion, playlist['playlist_url'], detected_at))
-        
+            cursor.execute(query, (user_id, mood_number, playlist['playlist_url'], detected_at))
+
         mysql.connection.commit()
         cursor.close()
 
@@ -252,6 +263,7 @@ def analyze_face_frame():
             "recommended_mood": mood,
             "playlists": playlist_urls
         })
+
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
