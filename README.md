@@ -16,7 +16,7 @@
 ## 🛠️ Tech Stack
 ### Backend
 - **Flask**: Serves as the web framework.
-- **Spotipy**: Interfaces with the Spotify API.
+- **Spotify**: Interfaces with the Spotify API.
 - **DeepFace**: For emotion recognition.
 - **Transformers**: For sentiment analysis.
 - **OpenCV**: Processes webcam input.
